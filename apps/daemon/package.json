@@ -5,9 +5,9 @@
   "type": "module",
   "main": "./dist/index.js",
   "scripts": {
-    "build": "tsup src/index.ts --format esm --clean",
-    "dev": "node --watch-path=../../packages dist/index.js",
-    "start": "node dist/index.js",
+    "build": "node init && tsup src/index.ts --format esm --clean",
+    "dev": "node init && node --watch-path=../../packages dist/index.js",
+    "start": "node init && node dist/index.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/",
     "clean": "rimraf dist"
