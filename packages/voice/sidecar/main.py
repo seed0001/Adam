@@ -30,6 +30,8 @@ def get_model():
     if _lux_tts is None:
         from zipvoice.luxvoice import LuxTTS
 
+import utils.transport
+import utils.session
         threads = int(os.environ.get("LUXTTS_THREADS", "2"))
         if _device == "cpu":
             _lux_tts = LuxTTS(_model_id, device="cpu", threads=threads)

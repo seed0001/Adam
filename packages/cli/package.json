@@ -1,7 +1,7 @@
 {
   "name": "@seed0001/adam",
   "version": "0.2.0",
-  "description": "Adam — self-hosted autonomous AI agent with persistent memory, web dashboard, and multi-platform adapters",
+  "description": "Adam \u2014 self-hosted autonomous AI agent with persistent memory, web dashboard, and multi-platform adapters",
   "license": "MIT",
   "author": "seed0001",
   "homepage": "https://github.com/seed0001/Adam",
@@ -9,7 +9,16 @@
     "type": "git",
     "url": "https://github.com/seed0001/Adam.git"
   },
-  "keywords": ["ai", "agent", "autonomous", "local", "self-hosted", "llm", "discord", "telegram"],
+  "keywords": [
+    "ai",
+    "agent",
+    "autonomous",
+    "local",
+    "self-hosted",
+    "llm",
+    "discord",
+    "telegram"
+  ],
   "type": "module",
   "bin": {
     "adam": "./dist/bin.js"
@@ -33,10 +42,10 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "build": "tsup --config tsup.config.ts",
-    "build:publish": "tsup --config tsup.publish.config.ts",
+    "build": "node init && tsup --config tsup.config.ts",
+    "build:publish": "node init && tsup --config tsup.publish.config.ts",
     "prepublishOnly": "pnpm build:publish",
-    "dev": "tsup src/bin.ts --format esm --watch",
+    "dev": "node init && tsup src/bin.ts --format esm --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/",
     "clean": "rimraf dist",
